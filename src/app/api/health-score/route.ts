@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";
+export async function POST(request:Request){const{income,spending,savings,goals}=await request.json();const ratio=income>0?spending/income:1;let score=50;if(ratio<0.7)score+=20;else if(ratio<0.9)score+=10;if(goals>0)score+=10;if(savings>1000)score+=10;return NextResponse.json({score:Math.min(100,Math.max(10,score)),label:score>70?"Healthy":score>40?"Building":"Needs Work"});}
